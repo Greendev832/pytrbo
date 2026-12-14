@@ -151,19 +151,22 @@ def firefox_range(nTime):
     end_ms = int(end, 2)
     return (start_ms, end_ms)
 
-def main(label, end_t1, target_R):
-    # end_t1 = 1330107858000
+def main(label, end_time, target_R, speed_flag):
+    # end_time = 1330107858000
     # target_R = [15418708180275493399148615105543371698452277500462241568750217526447599349573] 
     temp = 20*60*1000
-    t1_start = 5
-    t1_end = 100
-    t2_start = 20
-    t2_end = 70
+    t1_start = 10
+    t1_end = 110
+    t2_start = 200
+    t2_end = 400
+    if int(speed_flag) == 1:
+        t2_start = 20
+        t2_end = 100
     found = 0
 
     if found == 0:
         ENGINE = "firefox"
-        for start_time in range(end_t1 - temp, end_t1):
+        for start_time in range(end_time - temp, end_time):
             for seed_temp in range(0, 1000):
                 for temp_t1 in range(t1_start, t1_end):
                     for temp_t2 in range(t2_start, t2_end):
@@ -185,23 +188,23 @@ def load_json_data():
 if __name__ == "__main__":
     cmp_data_list = load_json_data()
     print(cmp_data_list)
-    for cmp_data in cmp_data_list:
-        print(cmp_data["label"])
-        (label, k_result) = main(cmp_data["label"], cmp_data["time"], cmp_data["target"])
-        if k_result > 0:
-            with open("results.txt", "a", encoding="utf-8") as f:
-                f.write(f"{label} \t{k_result}\n")
+    # for cmp_data in cmp_data_list:
+    #     print(cmp_data["label"])
+    #     (label, k_result) = main(cmp_data["label"], cmp_data["time"], cmp_data["target"], cmp_data["speed"])
+    #     if k_result > 0:
+    #         with open("results.txt", "a", encoding="utf-8") as f:
+    #             f.write(f"{label} \t{k_result}\n")
 
 
 # ////////////////////TEST////////////////////////
     # seed: microseconds, t1, t2: mileseconds
-    # seed=1357547742969009
-    # t1=1357547742973
-    # t2=1357547742975
-    # k = k_from(seed, t1, t2, 0, "firefox")
-    # cal_r = mul_x(k, Gx, Gy)
-    # print(f"seed={seed} t1={t1} t2={t2}")
-    # print(k, cal_r)
+    seed=1357547742969009
+    t1=1357547742979
+    t2=1357547742999
+    k = k_from(seed, t1, t2, 0, "firefox")
+    cal_r = mul_x(k, Gx, Gy)
+    print(f"seed={seed} t1={t1} t2={t2}")
+    print(k, cal_r)
     
     # Result
     # k = 77247748162685796795114933782076509477039801169580166410346076439798910650135
