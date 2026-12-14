@@ -2,7 +2,7 @@ import json
 
 def load_data():
     content = ""
-    with open("dice_address.txt", "r", encoding="utf-8") as file:
+    with open("test1_address.txt", "r", encoding="utf-8") as file:
         content = file.read()
 
     raws = content.split("\n")
@@ -15,8 +15,10 @@ def load_data():
             result = {}
             result["label"] = word_list[0][:5]
             result["time"] = int(word_list[1])*1000
+            result["speed"] = int(word_list[2])
+            result["backtime"] = int(word_list[3])
             result['target'] = []
-            for idx in range(2, len(word_list)):
+            for idx in range(4, len(word_list)):
                 integer_r = int(word_list[idx], 16)
                 result['target'].append(integer_r)
                 # result['target'].append(word_list[idx])
